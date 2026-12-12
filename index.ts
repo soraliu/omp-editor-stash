@@ -6,8 +6,8 @@ import {
 	type ExtensionAPI,
 	type ExtensionContext,
 	getAgentDir,
-} from "@earendil-works/pi-coding-agent";
-import { truncateToWidth } from "@earendil-works/pi-tui";
+} from "@oh-my-pi/pi-coding-agent";
+import { truncate } from "@oh-my-pi/pi-tui/text/width";
 
 const STASH_HISTORY_LIMIT = 12;
 const STASH_PREVIEW_WIDTH = 72;
@@ -30,7 +30,7 @@ function hasNonWhitespaceText(text: string): boolean {
 function buildStashPreview(text: string, maxWidth: number): string {
 	const compact = text.replace(/\s+/g, " ").trim();
 	if (!compact) return "(empty)";
-	return truncateToWidth(compact, maxWidth, "…");
+	return truncate(compact, maxWidth, "…");
 }
 
 function normalizeStashHistoryEntries(value: unknown): string[] {
@@ -225,9 +225,7 @@ export default function (pi: ExtensionAPI) {
 	pi.on("session_start", (_event, ctx) => resetStashState(ctx));
 
 	// omp 的 /new、/resume 等会话切换不重发 session_start，改发 session_switch(reason: "new"/…)
-	// （agent-session.ts newSession → extensionRunner.emit session_switch）。pi 1.1.0 无此事件：
-	// 其 on() 是无校验的 map 注册，未知名只会成为永不触发的监听，运行时无害。
-	// @ts-expect-error pi 1.1.0 类型没有 session_switch 事件（omp 专属）
+	// （agent-session.ts newSession → extensionRunner.emit session_switch）。
 	pi.on("session_switch", (_event, ctx) => resetStashState(ctx));
 }
 
