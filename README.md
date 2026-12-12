@@ -4,7 +4,7 @@
 
 Press <kbd>Alt+S</kbd> (<kbd>Option+S</kbd> on macOS) to park your half-written prompt, fire off the quick question that just came up, then press <kbd>Alt+S</kbd> again and the draft is back in the editor. No clipboard juggling, no re-typing.
 
-A tiny extension for terminal coding agents: works with both [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) and omp (oh-my-pi). Ported from the Editor Stash feature of [pi-powerline-footer](https://github.com/nicobailon/pi-powerline-footer) as a standalone package — no powerline footer required.
+A tiny extension for [omp](https://github.com/can1357/oh-my-pi). Ported from the Editor Stash feature of [pi-powerline-footer](https://github.com/nicobailon/pi-powerline-footer) as a standalone package — no powerline footer required.
 
 ## Why
 
@@ -20,12 +20,12 @@ You're ten lines into a carefully worded prompt when you realize you need to ask
 
 ## The stash toggle
 
-| Editor has text | Stash exists | `Alt+S` does |
-| --- | --- | --- |
-| yes | no | Stash the text, clear the editor — *“Text stashed”* |
-| no | yes | Restore the stashed text — *“Stash restored”* |
-| yes | yes | Update the stash with the current text — *“Stash updated”* |
-| no | no | *“Nothing to stash”* |
+| Editor has text | Stash exists | `Alt+S` does                                               |
+| --------------- | ------------ | ---------------------------------------------------------- |
+| yes             | no           | Stash the text, clear the editor — _“Text stashed”_        |
+| no              | yes          | Restore the stashed text — _“Stash restored”_              |
+| yes             | yes          | Update the stash with the current text — _“Stash updated”_ |
+| no              | no           | _“Nothing to stash”_                                       |
 
 ## History picker
 
@@ -37,31 +37,25 @@ You're ten lines into a carefully worded prompt when you realize you need to ask
 
 ## Install
 
-omp:
-
 ```
 omp plugin install git+https://github.com/soraliu/omp-editor-stash
 ```
 
-pi:
-
-```
-pi install git+https://github.com/soraliu/omp-editor-stash
-```
+Requires omp 19.2 or newer (the `@oh-my-pi/*` extension API).
 
 ## Keybindings & commands
 
-| Input | Action |
-| --- | --- |
+| Input                         | Action                                                  |
+| ----------------------------- | ------------------------------------------------------- |
 | `Alt+S` (`Option+S` on macOS) | Stash toggle: stash / restore / update the editor draft |
-| `Ctrl+Alt+H` | Open the stash history picker |
-| `/stash-history` | Open the stash history picker (command form) |
+| `Ctrl+Alt+H`                  | Open the stash history picker                           |
+| `/stash-history`              | Open the stash history picker (command form)            |
 
 ## Data & behavior
 
-- History file: `<agent-dir>/editor-stash/stash-history.json` — `~/.pi/agent/…` under pi, `~/.omp/agent/…` under omp. Each harness keeps its own history.
+- History file: `~/.omp/agent/editor-stash/stash-history.json`.
 - The **active stash is session-local**: `/new`, `/resume`, or a restart clears it. Stashed prompts stay in history regardless.
-- Uses only editor/UI APIs shared by pi 1.1.0 and omp. Only the omp side is exercised in practice; the pi path is untested but should work as-is.
+- Uses the omp editor/UI extension API; only omp is supported.
 
 ## Development
 
